@@ -24,21 +24,24 @@
 | Mode | Entry Point | Dependencies | Highlights |
 |---|---|---|---|
 | **Desktop GUI** | `python app.py [file.md]` *(or `run_gui.bat`)* | `pywebview` (Edge WebView2) | Reader / Split Live / Editor modes, TOC Scrollspy, `Ctrl+F` find, drag & drop, zoom |
-| **Live Browser Server** | `python live_server.py file.md` | Pure stdlib | Local SSE hot-reload server updating whenever the file changes on disk |
-| **Terminal CLI** | `python cli.py file.md [--toc \| --stats]` | Pure stdlib | ANSI-styled terminal Markdown renderer + Unicode LaTeX math |
-| **Offline HTML Exporter** | `python cli.py file.md --export out.html` | Pure stdlib | Single self-contained HTML with inline KaTeX, Mermaid & Highlight.js |
+| **Live Browser Server** | `python live_server.py file.md` | `markdown`, `pygments` | Local SSE hot-reload server updating whenever the file changes on disk |
+| **Terminal CLI** | `python cli.py file.md [--toc \| --stats]` | `markdown`, `pygments` | ANSI-styled terminal Markdown renderer + Unicode LaTeX math |
+| **Offline HTML Exporter** | `python cli.py file.md --export out.html` | `markdown` | Single self-contained HTML with inline KaTeX, Mermaid & Highlight.js |
 
 ## Quick Start
 ```bash
 git clone https://github.com/m-zeeshanbaitussalam/MarkView-Pro.git
 cd MarkView-Pro
 
-# Pure-stdlib CLI, stats, live server, and offline HTML export
+# Install core CLI / server / exporter dependencies
+pip install markdown pygments
+
+# CLI, stats, live server, and offline HTML export
 python cli.py sample.md --stats
 python cli.py sample.md --export output.html
 python live_server.py sample.md
 
-# Optional: launch the WebView2 desktop GUI
+# Optional: install pywebview for the WebView2 desktop GUI
 pip install -r requirements.txt
 python app.py sample.md
 ```
