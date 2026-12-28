@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+build/
+dist/
+versions/
+*.spec
+*.exe
+sample_exported.html
+test_dist_export.html
+.DS_Store
+Thumbs.db

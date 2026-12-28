@@ -1,0 +1,2 @@
+# Optional desktop WebView2 GUI dependency (CLI, parser, live server & exporter use stdlib only)
+pywebview>=5.0
